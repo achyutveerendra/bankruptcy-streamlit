@@ -5,9 +5,22 @@ import numpy as np
 # -----------------------------
 # Load model and encoder
 # -----------------------------
-model = pickle.load(open("bankruptcy_model.pkl","rb"))
-encoder = pickle.load(open("encoder.pkl","rb"))
+import pickle
+# -----------------------------
+# Load model and encoder
+# -----------------------------
+import os
 
+BASE_DIR = os.path.dirname(__file__)
+
+model_path = os.path.join(BASE_DIR, "bankruptcy_model.pkl")
+encoder_path = os.path.join(BASE_DIR, "encoder.pkl")
+
+with open(model_path, "rb") as f:
+    model = pickle.load(f)
+
+with open(encoder_path, "rb") as f:
+    encoder = pickle.load(f)
 # -----------------------------
 # Page configuration
 # -----------------------------
